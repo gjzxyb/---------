@@ -230,6 +230,7 @@ export type UserWhereInput = {
   assignments?: Prisma.EvaluationAssignmentListRelationFilter
   improvementPlans?: Prisma.ImprovementPlanListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  miniappBindings?: Prisma.MiniappWechatBindingListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -251,6 +252,7 @@ export type UserOrderByWithRelationInput = {
   assignments?: Prisma.EvaluationAssignmentOrderByRelationAggregateInput
   improvementPlans?: Prisma.ImprovementPlanOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  miniappBindings?: Prisma.MiniappWechatBindingOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -275,6 +277,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   assignments?: Prisma.EvaluationAssignmentListRelationFilter
   improvementPlans?: Prisma.ImprovementPlanListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  miniappBindings?: Prisma.MiniappWechatBindingListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -327,6 +330,7 @@ export type UserCreateInput = {
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -347,6 +351,7 @@ export type UserUncheckedCreateInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -367,6 +372,7 @@ export type UserUpdateInput = {
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -387,6 +393,7 @@ export type UserUncheckedUpdateInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -466,6 +473,11 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
 export type UserListRelationFilter = {
   every?: Prisma.UserWhereInput
   some?: Prisma.UserWhereInput
@@ -474,11 +486,6 @@ export type UserListRelationFilter = {
 
 export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
 }
 
 export type UserNullableScalarRelationFilter = {
@@ -504,6 +511,20 @@ export type EnumUserStatusFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutMiniappBindingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMiniappBindingsInput, Prisma.UserUncheckedCreateWithoutMiniappBindingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMiniappBindingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMiniappBindingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMiniappBindingsInput, Prisma.UserUncheckedCreateWithoutMiniappBindingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMiniappBindingsInput
+  upsert?: Prisma.UserUpsertWithoutMiniappBindingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMiniappBindingsInput, Prisma.UserUpdateWithoutMiniappBindingsInput>, Prisma.UserUncheckedUpdateWithoutMiniappBindingsInput>
 }
 
 export type UserCreateNestedManyWithoutOrganizationInput = {
@@ -648,6 +669,102 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateWithoutMiniappBindingsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  mustChangePassword?: boolean
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
+  taughtClasses?: Prisma.TeachingClassCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
+  assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
+  improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutMiniappBindingsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  mustChangePassword?: boolean
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  organizationId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+  taughtClasses?: Prisma.TeachingClassUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
+  assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
+  improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutMiniappBindingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMiniappBindingsInput, Prisma.UserUncheckedCreateWithoutMiniappBindingsInput>
+}
+
+export type UserUpsertWithoutMiniappBindingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMiniappBindingsInput, Prisma.UserUncheckedUpdateWithoutMiniappBindingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMiniappBindingsInput, Prisma.UserUncheckedCreateWithoutMiniappBindingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMiniappBindingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMiniappBindingsInput, Prisma.UserUncheckedUpdateWithoutMiniappBindingsInput>
+}
+
+export type UserUpdateWithoutMiniappBindingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutUsersNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
+  taughtClasses?: Prisma.TeachingClassUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
+  assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
+  improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMiniappBindingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+  taughtClasses?: Prisma.TeachingClassUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+  assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
+  improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
 export type UserCreateWithoutOrganizationInput = {
   id?: string
   email: string
@@ -665,6 +782,7 @@ export type UserCreateWithoutOrganizationInput = {
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrganizationInput = {
@@ -684,6 +802,7 @@ export type UserUncheckedCreateWithoutOrganizationInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrganizationInput = {
@@ -745,6 +864,7 @@ export type UserCreateWithoutStudentProfileInput = {
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudentProfileInput = {
@@ -764,6 +884,7 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudentProfileInput = {
@@ -799,6 +920,7 @@ export type UserUpdateWithoutStudentProfileInput = {
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudentProfileInput = {
@@ -818,6 +940,7 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeacherProfileInput = {
@@ -837,6 +960,7 @@ export type UserCreateWithoutTeacherProfileInput = {
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeacherProfileInput = {
@@ -856,6 +980,7 @@ export type UserUncheckedCreateWithoutTeacherProfileInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeacherProfileInput = {
@@ -891,6 +1016,7 @@ export type UserUpdateWithoutTeacherProfileInput = {
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeacherProfileInput = {
@@ -910,6 +1036,7 @@ export type UserUncheckedUpdateWithoutTeacherProfileInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTaughtClassesInput = {
@@ -929,6 +1056,7 @@ export type UserCreateWithoutTaughtClassesInput = {
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaughtClassesInput = {
@@ -948,6 +1076,7 @@ export type UserUncheckedCreateWithoutTaughtClassesInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaughtClassesInput = {
@@ -983,6 +1112,7 @@ export type UserUpdateWithoutTaughtClassesInput = {
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaughtClassesInput = {
@@ -1002,6 +1132,7 @@ export type UserUncheckedUpdateWithoutTaughtClassesInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEnrollmentsInput = {
@@ -1021,6 +1152,7 @@ export type UserCreateWithoutEnrollmentsInput = {
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEnrollmentsInput = {
@@ -1040,6 +1172,7 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEnrollmentsInput = {
@@ -1075,6 +1208,7 @@ export type UserUpdateWithoutEnrollmentsInput = {
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1094,6 +1228,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssignmentsInput = {
@@ -1113,6 +1248,7 @@ export type UserCreateWithoutAssignmentsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignmentsInput = {
@@ -1132,6 +1268,7 @@ export type UserUncheckedCreateWithoutAssignmentsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignmentsInput = {
@@ -1167,6 +1304,7 @@ export type UserUpdateWithoutAssignmentsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignmentsInput = {
@@ -1186,6 +1324,7 @@ export type UserUncheckedUpdateWithoutAssignmentsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutImprovementPlansInput = {
@@ -1205,6 +1344,7 @@ export type UserCreateWithoutImprovementPlansInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutImprovementPlansInput = {
@@ -1224,6 +1364,7 @@ export type UserUncheckedCreateWithoutImprovementPlansInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutImprovementPlansInput = {
@@ -1259,6 +1400,7 @@ export type UserUpdateWithoutImprovementPlansInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImprovementPlansInput = {
@@ -1278,6 +1420,7 @@ export type UserUncheckedUpdateWithoutImprovementPlansInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1297,6 +1440,7 @@ export type UserCreateWithoutAuditLogsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   assignments?: Prisma.EvaluationAssignmentCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanCreateNestedManyWithoutTeacherInput
+  miniappBindings?: Prisma.MiniappWechatBindingCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1316,6 +1460,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   assignments?: Prisma.EvaluationAssignmentUncheckedCreateNestedManyWithoutEvaluatorInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedCreateNestedManyWithoutTeacherInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1351,6 +1496,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1370,6 +1516,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyOrganizationInput = {
@@ -1401,6 +1548,7 @@ export type UserUpdateWithoutOrganizationInput = {
   assignments?: Prisma.EvaluationAssignmentUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrganizationInput = {
@@ -1420,6 +1568,7 @@ export type UserUncheckedUpdateWithoutOrganizationInput = {
   assignments?: Prisma.EvaluationAssignmentUncheckedUpdateManyWithoutEvaluatorNestedInput
   improvementPlans?: Prisma.ImprovementPlanUncheckedUpdateManyWithoutTeacherNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  miniappBindings?: Prisma.MiniappWechatBindingUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1445,6 +1594,7 @@ export type UserCountOutputType = {
   assignments: number
   improvementPlans: number
   auditLogs: number
+  miniappBindings: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1453,6 +1603,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   assignments?: boolean | UserCountOutputTypeCountAssignmentsArgs
   improvementPlans?: boolean | UserCountOutputTypeCountImprovementPlansArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  miniappBindings?: boolean | UserCountOutputTypeCountMiniappBindingsArgs
 }
 
 /**
@@ -1500,6 +1651,13 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMiniappBindingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MiniappWechatBindingWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1520,6 +1678,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   assignments?: boolean | Prisma.User$assignmentsArgs<ExtArgs>
   improvementPlans?: boolean | Prisma.User$improvementPlansArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  miniappBindings?: boolean | Prisma.User$miniappBindingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1574,6 +1733,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   assignments?: boolean | Prisma.User$assignmentsArgs<ExtArgs>
   improvementPlans?: boolean | Prisma.User$improvementPlansArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  miniappBindings?: boolean | Prisma.User$miniappBindingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1594,6 +1754,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assignments: Prisma.$EvaluationAssignmentPayload<ExtArgs>[]
     improvementPlans: Prisma.$ImprovementPlanPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    miniappBindings: Prisma.$MiniappWechatBindingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2008,6 +2169,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   assignments<T extends Prisma.User$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EvaluationAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   improvementPlans<T extends Prisma.User$improvementPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$improvementPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImprovementPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  miniappBindings<T extends Prisma.User$miniappBindingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$miniappBindingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MiniappWechatBindingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2603,6 +2765,30 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.miniappBindings
+ */
+export type User$miniappBindingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MiniappWechatBinding
+   */
+  select?: Prisma.MiniappWechatBindingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MiniappWechatBinding
+   */
+  omit?: Prisma.MiniappWechatBindingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MiniappWechatBindingInclude<ExtArgs> | null
+  where?: Prisma.MiniappWechatBindingWhereInput
+  orderBy?: Prisma.MiniappWechatBindingOrderByWithRelationInput | Prisma.MiniappWechatBindingOrderByWithRelationInput[]
+  cursor?: Prisma.MiniappWechatBindingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MiniappWechatBindingScalarFieldEnum | Prisma.MiniappWechatBindingScalarFieldEnum[]
 }
 
 /**

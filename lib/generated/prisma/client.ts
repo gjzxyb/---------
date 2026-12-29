@@ -47,6 +47,16 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model MiniappWechatBinding
+ * 
+ */
+export type MiniappWechatBinding = Prisma.MiniappWechatBindingModel
+/**
+ * Model MiniappSession
+ * 
+ */
+export type MiniappSession = Prisma.MiniappSessionModel
+/**
  * Model Organization
  * 
  */

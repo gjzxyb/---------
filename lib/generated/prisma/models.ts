@@ -9,6 +9,8 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/MiniappWechatBinding'
+export type * from './models/MiniappSession'
 export type * from './models/Organization'
 export type * from './models/StudentProfile'
 export type * from './models/TeacherProfile'

@@ -52,6 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  MiniappWechatBinding: 'MiniappWechatBinding',
+  MiniappSession: 'MiniappSession',
   Organization: 'Organization',
   StudentProfile: 'StudentProfile',
   TeacherProfile: 'TeacherProfile',
@@ -99,6 +101,27 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const MiniappWechatBindingScalarFieldEnum = {
+  id: 'id',
+  appId: 'appId',
+  openId: 'openId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type MiniappWechatBindingScalarFieldEnum = (typeof MiniappWechatBindingScalarFieldEnum)[keyof typeof MiniappWechatBindingScalarFieldEnum]
+
+
+export const MiniappSessionScalarFieldEnum = {
+  tokenHash: 'tokenHash',
+  bindingId: 'bindingId',
+  credentialHash: 'credentialHash',
+  expiresAt: 'expiresAt'
+} as const
+
+export type MiniappSessionScalarFieldEnum = (typeof MiniappSessionScalarFieldEnum)[keyof typeof MiniappSessionScalarFieldEnum]
 
 
 export const OrganizationScalarFieldEnum = {

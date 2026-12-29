@@ -78,9 +78,34 @@ model User {
   assignments       EvaluationAssignment[] @relation("AssignmentEvaluator")
   improvementPlans  ImprovementPlan[]      @relation("ImprovementPlanTeacher")
   auditLogs         AuditLog[]             @relation("AuditLogActor")
+  miniappBindings   MiniappWechatBinding[]
 
   @@index([organizationId])
   @@index([role])
+}
+
+model MiniappWechatBinding {
+  id        String           @id @default(cuid())
+  appId     String
+  openId    String
+  userId    String
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions  MiniappSession[]
+
+  @@unique([appId, openId])
+  @@unique([appId, userId])
+  @@index([userId])
+}
+
+model MiniappSession {
+  tokenHash           String               @id
+  bindingId           String
+  credentialHash      String
+  expiresAt           DateTime
+  binding             MiniappWechatBinding @relation(fields: [bindingId], references: [id], onDelete: Cascade)
+
+  @@index([bindingId, expiresAt])
 }
 
 model Organization {

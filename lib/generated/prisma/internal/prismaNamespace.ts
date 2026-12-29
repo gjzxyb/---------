@@ -385,6 +385,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  MiniappWechatBinding: 'MiniappWechatBinding',
+  MiniappSession: 'MiniappSession',
   Organization: 'Organization',
   StudentProfile: 'StudentProfile',
   TeacherProfile: 'TeacherProfile',
@@ -415,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "studentProfile" | "teacherProfile" | "course" | "teachingClass" | "enrollment" | "questionBankItem" | "evaluationTemplate" | "templateQuestion" | "evaluationTask" | "evaluationAssignment" | "evaluationResponse" | "answer" | "improvementPlan" | "auditLog"
+    modelProps: "user" | "miniappWechatBinding" | "miniappSession" | "organization" | "studentProfile" | "teacherProfile" | "course" | "teachingClass" | "enrollment" | "questionBankItem" | "evaluationTemplate" | "templateQuestion" | "evaluationTask" | "evaluationAssignment" | "evaluationResponse" | "answer" | "improvementPlan" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -490,6 +492,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    MiniappWechatBinding: {
+      payload: Prisma.$MiniappWechatBindingPayload<ExtArgs>
+      fields: Prisma.MiniappWechatBindingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MiniappWechatBindingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MiniappWechatBindingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>
+        }
+        findFirst: {
+          args: Prisma.MiniappWechatBindingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MiniappWechatBindingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>
+        }
+        findMany: {
+          args: Prisma.MiniappWechatBindingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>[]
+        }
+        create: {
+          args: Prisma.MiniappWechatBindingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>
+        }
+        createMany: {
+          args: Prisma.MiniappWechatBindingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MiniappWechatBindingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>[]
+        }
+        delete: {
+          args: Prisma.MiniappWechatBindingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>
+        }
+        update: {
+          args: Prisma.MiniappWechatBindingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>
+        }
+        deleteMany: {
+          args: Prisma.MiniappWechatBindingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MiniappWechatBindingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MiniappWechatBindingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>[]
+        }
+        upsert: {
+          args: Prisma.MiniappWechatBindingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappWechatBindingPayload>
+        }
+        aggregate: {
+          args: Prisma.MiniappWechatBindingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMiniappWechatBinding>
+        }
+        groupBy: {
+          args: Prisma.MiniappWechatBindingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappWechatBindingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MiniappWechatBindingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappWechatBindingCountAggregateOutputType> | number
+        }
+      }
+    }
+    MiniappSession: {
+      payload: Prisma.$MiniappSessionPayload<ExtArgs>
+      fields: Prisma.MiniappSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MiniappSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MiniappSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.MiniappSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MiniappSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>
+        }
+        findMany: {
+          args: Prisma.MiniappSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>[]
+        }
+        create: {
+          args: Prisma.MiniappSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>
+        }
+        createMany: {
+          args: Prisma.MiniappSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MiniappSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.MiniappSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>
+        }
+        update: {
+          args: Prisma.MiniappSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.MiniappSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MiniappSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MiniappSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.MiniappSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.MiniappSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMiniappSession>
+        }
+        groupBy: {
+          args: Prisma.MiniappSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MiniappSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappSessionCountAggregateOutputType> | number
         }
       }
     }
@@ -1658,6 +1808,27 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const MiniappWechatBindingScalarFieldEnum = {
+  id: 'id',
+  appId: 'appId',
+  openId: 'openId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type MiniappWechatBindingScalarFieldEnum = (typeof MiniappWechatBindingScalarFieldEnum)[keyof typeof MiniappWechatBindingScalarFieldEnum]
+
+
+export const MiniappSessionScalarFieldEnum = {
+  tokenHash: 'tokenHash',
+  bindingId: 'bindingId',
+  credentialHash: 'credentialHash',
+  expiresAt: 'expiresAt'
+} as const
+
+export type MiniappSessionScalarFieldEnum = (typeof MiniappSessionScalarFieldEnum)[keyof typeof MiniappSessionScalarFieldEnum]
+
+
 export const OrganizationScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -2202,6 +2373,8 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  miniappWechatBinding?: Prisma.MiniappWechatBindingOmit
+  miniappSession?: Prisma.MiniappSessionOmit
   organization?: Prisma.OrganizationOmit
   studentProfile?: Prisma.StudentProfileOmit
   teacherProfile?: Prisma.TeacherProfileOmit
