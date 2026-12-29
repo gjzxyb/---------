@@ -8,6 +8,11 @@
     <input class="input" type="text" placeholder="输入现有邮箱" value="{{email}}" bindinput="onEmail" />
     <view class="label">账号密码</view>
     <input class="input" password placeholder="输入现有密码" value="{{password}}" bindinput="onPassword" />
+    <view wx:if="{{mustChangePassword}}">
+      <view class="label">首次登录需要设置新密码</view>
+      <input class="input" password placeholder="新密码（至少10位，含大小写、数字、特殊字符）" value="{{newPassword}}" bindinput="onNewPassword" />
+      <input class="input" password placeholder="确认新密码" value="{{confirmPassword}}" bindinput="onConfirmPassword" />
+    </view>
     <button class="button" loading="{{loading}}" bindtap="bindWechat">验证并绑定微信</button>
   </view>
   <view wx:if="{{error}}" class="error">{{error}}</view>
