@@ -25,13 +25,13 @@ const failureMessage = "登录失败，请检查账号和密码";
 async function submitLoginForm() {
   render(<LoginForm />);
 
-  fireEvent.change(screen.getByLabelText("Email"), {
+  fireEvent.change(screen.getByLabelText("邮箱"), {
     target: { value: "admin@example.edu" },
   });
-  fireEvent.change(screen.getByLabelText("Password"), {
+  fireEvent.change(screen.getByLabelText("密码"), {
     target: { value: "Password123!" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+  fireEvent.click(screen.getByRole("button", { name: "登录" }));
 }
 
 describe("LoginForm", () => {
@@ -45,7 +45,7 @@ describe("LoginForm", () => {
     await submitLoginForm();
 
     expect(await screen.findByRole("alert")).toHaveTextContent(failureMessage);
-    expect(screen.getByRole("button", { name: "Sign in" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "登录" })).toBeEnabled();
     expect(mocks.push).not.toHaveBeenCalled();
   });
 
@@ -57,7 +57,7 @@ describe("LoginForm", () => {
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(failureMessage);
     });
-    expect(screen.getByRole("button", { name: "Sign in" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "登录" })).toBeEnabled();
     expect(mocks.push).not.toHaveBeenCalled();
   });
 });

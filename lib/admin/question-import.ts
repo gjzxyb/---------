@@ -90,7 +90,8 @@ export function parseQuestionCsv(content: string): ImportedTemplateQuestion[] {
       return [];
     }
 
-    const scoreValue = Number(cells[indexes["分值"]]);
+    const scoreText = cells[indexes["分值"]]?.trim() ?? "";
+    const scoreValue = scoreText ? Number(scoreText) : Number.NaN;
     const sortOrderValue = Number(cells[indexes["题号"]]);
 
     return [
