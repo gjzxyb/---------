@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="hero">
+    <view class="muted">{{term}}</view>
+    <view class="greeting">同学，你好</view>
+    <view class="name">{{user.name}}</view>
+  </view>
+  <view class="stats panel">
+    <view class="stat"><view class="number">{{counts.pending}}</view><view class="muted">待评教</view></view>
+    <view class="stat"><view class="number">{{counts.inProgress}}</view><view class="muted">进行中</view></view>
+    <view class="stat"><view class="number">{{counts.completed}}</view><view class="muted">已完成</view></view>
+  </view>
+  <view wx:if="{{user.mustChangePassword}}" class="notice">首次登录需要修改密码，请前往“我的”。</view>
+  <view class="section-title">待完成评教</view>
+  <view wx:if="{{pending.length}}">
+    <view wx:for="{{pending}}" wx:key="id" class="panel assignment" bindtap="openEvaluation" data-id="{{item.id}}">
+      <view class="assignment-head"><view class="course">{{item.course.name}}</view><view class="status">{{item.status === 'IN_PROGRESS' ? '填写中' : '待填写'}}</view></view>
+      <view class="muted">{{item.teacher}} · {{item.className}}</view>
+      <view class="assignment-foot"><view class="muted">截止 {{item.task.endsAt || '未设置'}}</view><view class="link">去评教 ›</view></view>
+    </view>
+  </view>
+  <view wx:else class="panel empty">当前没有待完成的评教任务</view>
+  <view class="section-title">最近完成</view>
+  <view wx:if="{{completed.length}}">
+    <view wx:for="{{completed}}" wx:key="id" class="panel assignment">
+      <view class="assignment-head"><view class="course">{{item.course.name}}</view><view class="status done">已提交</view></view>
+      <view class="muted">{{item.teacher}} · {{item.submittedAt || '已完成'}}</view>
+    </view>
+  </view>
+  <view wx:else class="panel empty">还没有已提交的评教</view>
+  <view class="section-title">我的课程</view>
+  <view wx:for="{{courses}}" wx:key="id" class="panel course-row">
+    <view><view class="course">{{item.course.name}}</view><view class="muted">{{item.teacher}} · {{item.term}}</view></view>
+  </view>
+</view>

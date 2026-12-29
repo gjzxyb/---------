@@ -1,0 +1,13 @@
+<view class="page" wx:if="{{evaluation}}">
+  <view class="panel header"><view class="muted">{{evaluation.task.name}} · {{evaluation.task.term}}</view><view class="title">{{evaluation.course.name}}</view><view class="muted">{{evaluation.teacher}} · {{evaluation.className}}</view></view>
+  <view class="progress panel"><view>已完成 {{answeredCount}} / {{evaluation.questions.length}}</view><progress percent="{{progress}}" activeColor="#0f62a8" stroke-width="6" /></view>
+  <view wx:for="{{evaluation.questions}}" wx:key="id" class="panel question">
+    <view class="question-title">{{index + 1}}. {{item.title}}<text wx:if="{{item.required}}" class="required"> *</text></view>
+    <view wx:if="{{item.type === 'SCALE'}}" class="options">
+      <view wx:for="{{item.options}}" wx:for-item="option" wx:key="value" class="option" bindtap="selectScore" data-question="{{item.id}}" data-score="{{option.value}}"><view class="radio {{answers[item.id] === option.value ? 'selected' : ''}}"></view><view>{{option.label}}</view></view>
+    </view>
+    <textarea wx:else class="textarea" placeholder="填写你的意见或建议" value="{{answers[item.id] || ''}}" data-question="{{item.id}}" bindinput="inputText" />
+  </view>
+  <view class="actions"><button class="button secondary" bindtap="saveDraft" loading="{{saving}}">保存草稿</button><button class="button" bindtap="submit" loading="{{submitting}}">提交评教</button></view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+</view>

@@ -1,3 +1,5 @@
+/// <reference types="vitest/globals" />
+
 import {
   createMiniappSessionToken,
   hashMiniappSessionToken,
@@ -15,7 +17,7 @@ describe("miniapp authentication core", () => {
       password: "correct horse battery staple",
     });
 
-    expect(parsed.email).toBe("student@example.com");
+    expect("email" in parsed && parsed.email).toBe("student@example.com");
   });
 
   it("creates a token whose stored hash cannot reveal the token", async () => {

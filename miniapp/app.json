@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/evaluation/detail",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "智慧评教",
+    "navigationBarBackgroundColor": "#0f62a8",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f8fc"
+  },
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#0f62a8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

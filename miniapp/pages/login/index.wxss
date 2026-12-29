@@ -1,0 +1,4 @@
+.login-page { padding-top: 150rpx; text-align: center; }
+.brand-mark { background: #0f62a8; border-radius: 28rpx; color: #fff; font-size: 58rpx; height: 120rpx; line-height: 120rpx; margin: 0 auto 28rpx; width: 120rpx; }
+.intro { margin: 18rpx 0 48rpx; }
+.form-panel { margin-top: 32rpx; text-align: left; }

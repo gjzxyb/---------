@@ -1,0 +1,15 @@
+.hero { background: #0f62a8; border-radius: 18rpx; color: #fff; margin-bottom: 24rpx; padding: 34rpx 30rpx; }
+.hero .muted { color: #d7e9f9; }
+.greeting { font-size: 28rpx; margin-top: 34rpx; }
+.name { font-size: 44rpx; font-weight: 700; margin-top: 8rpx; }
+.stats { display: flex; justify-content: space-around; text-align: center; }
+.stat { flex: 1; }
+.number { color: #0f62a8; font-size: 46rpx; font-weight: 700; }
+.section-title { font-size: 30rpx; font-weight: 700; margin: 30rpx 4rpx 16rpx; }
+.notice { background: #fff5e8; border: 1rpx solid #f6d49a; border-radius: 12rpx; color: #8a5a12; font-size: 26rpx; margin-bottom: 22rpx; padding: 20rpx; }
+.assignment-head, .assignment-foot, .course-row { align-items: center; display: flex; justify-content: space-between; }
+.course { color: #172b4d; font-size: 31rpx; font-weight: 700; }
+.status { background: #e7f1fb; border-radius: 8rpx; color: #0f62a8; font-size: 24rpx; padding: 7rpx 12rpx; }
+.status.done { background: #e9f7ef; color: #16794c; }
+.assignment-foot { border-top: 1rpx solid #edf0f4; margin-top: 22rpx; padding-top: 18rpx; }
+.course-row { margin-bottom: 16rpx; }

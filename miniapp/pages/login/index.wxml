@@ -1,0 +1,14 @@
+<view class="page login-page">
+  <view class="brand-mark">评</view>
+  <view class="title">智慧评教</view>
+  <view class="muted intro">首次使用请用现有学生账号绑定微信</view>
+  <button class="button" loading="{{loading}}" bindtap="quickLogin">微信快捷登录</button>
+  <view wx:if="{{showForm}}" class="panel form-panel">
+    <view class="label">学校邮箱</view>
+    <input class="input" type="text" placeholder="输入现有邮箱" value="{{email}}" bindinput="onEmail" />
+    <view class="label">账号密码</view>
+    <input class="input" password placeholder="输入现有密码" value="{{password}}" bindinput="onPassword" />
+    <button class="button" loading="{{loading}}" bindtap="bindWechat">验证并绑定微信</button>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+</view>

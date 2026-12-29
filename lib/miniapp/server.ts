@@ -143,6 +143,11 @@ export async function logout(request: NextRequest) {
   await prisma.miniappSession.deleteMany({ where: { tokenHash: hashMiniappSessionToken(token) } });
 }
 
+export async function unbind(request: NextRequest) {
+  const { session } = await requireMiniappUser(request);
+  await prisma.miniappWechatBinding.delete({ where: { id: session.bindingId } });
+}
+
 async function loadAssignments(userId: string) {
   return prisma.evaluationAssignment.findMany({
     where: { evaluatorId: userId },
