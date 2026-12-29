@@ -13,3 +13,5 @@
 .status.done { background: #e9f7ef; color: #16794c; }
 .assignment-foot { border-top: 1rpx solid #edf0f4; margin-top: 22rpx; padding-top: 18rpx; }
 .course-row { margin-bottom: 16rpx; }
+.deadline { color: #b45309; font-size: 25rpx; }
+.history-link { color: #0f62a8; font-size: 27rpx; padding: 8rpx 4rpx; text-align: right; }

@@ -1,6 +1,7 @@
 <view class="page">
   <view class="panel profile-head"><view class="avatar">{{user.name ? user.name.slice(0, 1) : '同'}}</view><view><view class="profile-name">{{user.name}}</view><view class="muted">{{user.studentNo || user.email}}</view></view></view>
   <view class="panel info"><view class="info-row"><text class="muted">学号</text><text>{{user.studentNo || '—'}}</text></view><view class="info-row"><text class="muted">班级</text><text>{{user.class.name || '—'}}</text></view><view class="info-row"><text class="muted">专业</text><text>{{user.major || '—'}}</text></view></view>
+  <view class="muted privacy">评教结果按学校现有规则展示，教师端的身份可见范围不因小程序改变。</view>
   <view class="panel"><view class="section-title">修改密码</view><input class="input" password placeholder="当前密码" value="{{currentPassword}}" bindinput="onCurrent" /><input class="input" password placeholder="新密码（至少10位，含大小写、数字、特殊字符）" value="{{newPassword}}" bindinput="onNew" /><input class="input" password placeholder="确认新密码" value="{{confirmPassword}}" bindinput="onConfirm" /><button class="button" loading="{{saving}}" bindtap="changePassword">保存新密码</button><view wx:if="{{message}}" class="message">{{message}}</view></view>
   <button class="button secondary" bindtap="unbindWechat">解除微信绑定</button>
   <button class="button logout" bindtap="logout">退出登录</button>

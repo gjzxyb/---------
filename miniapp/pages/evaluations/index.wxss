@@ -1,0 +1,7 @@
+.filters { background: #fff; border-radius: 12rpx; display: flex; margin-bottom: 24rpx; padding: 8rpx; }
+.filter { border-radius: 9rpx; color: #667085; flex: 1; font-size: 27rpx; padding: 16rpx 4rpx; text-align: center; }
+.filter.active { background: #e7f1fb; color: #0f62a8; font-weight: 600; }
+.row-head, .row-foot { align-items: center; display: flex; justify-content: space-between; }
+.task { color: #52627a; font-size: 27rpx; margin-top: 20rpx; }
+.row-foot { border-top: 1rpx solid #edf0f4; margin-top: 20rpx; padding-top: 16rpx; }
+.status.done { background: #e9f7ef; color: #16794c; }

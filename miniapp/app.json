@@ -2,6 +2,7 @@
   "pages": [
     "pages/login/index",
     "pages/home/index",
+    "pages/evaluations/index",
     "pages/evaluation/detail",
     "pages/profile/index"
   ],
@@ -18,6 +19,7 @@
     "borderStyle": "black",
     "list": [
       { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/evaluations/index", "text": "评教" },
       { "pagePath": "pages/profile/index", "text": "我的" }
     ]
   },

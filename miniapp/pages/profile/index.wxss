@@ -6,3 +6,4 @@
 .section-title { font-size: 31rpx; font-weight: 700; }
 .message { color: #0f62a8; font-size: 26rpx; margin-top: 16rpx; }
 .logout { background: #fff; border: 1rpx solid #e3b5b0; color: #b42318; }
+.privacy { line-height: 1.6; margin: 0 8rpx 24rpx; }
