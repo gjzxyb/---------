@@ -387,6 +387,10 @@ export const ModelName = {
   User: 'User',
   MiniappWechatBinding: 'MiniappWechatBinding',
   MiniappSession: 'MiniappSession',
+  MiniappEvaluationEntry: 'MiniappEvaluationEntry',
+  MiniappReminderSettings: 'MiniappReminderSettings',
+  MiniappSubscription: 'MiniappSubscription',
+  MiniappReminderDelivery: 'MiniappReminderDelivery',
   Organization: 'Organization',
   StudentProfile: 'StudentProfile',
   TeacherProfile: 'TeacherProfile',
@@ -417,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "miniappWechatBinding" | "miniappSession" | "organization" | "studentProfile" | "teacherProfile" | "course" | "teachingClass" | "enrollment" | "questionBankItem" | "evaluationTemplate" | "templateQuestion" | "evaluationTask" | "evaluationAssignment" | "evaluationResponse" | "answer" | "improvementPlan" | "auditLog"
+    modelProps: "user" | "miniappWechatBinding" | "miniappSession" | "miniappEvaluationEntry" | "miniappReminderSettings" | "miniappSubscription" | "miniappReminderDelivery" | "organization" | "studentProfile" | "teacherProfile" | "course" | "teachingClass" | "enrollment" | "questionBankItem" | "evaluationTemplate" | "templateQuestion" | "evaluationTask" | "evaluationAssignment" | "evaluationResponse" | "answer" | "improvementPlan" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -640,6 +644,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MiniappSessionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MiniappSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MiniappEvaluationEntry: {
+      payload: Prisma.$MiniappEvaluationEntryPayload<ExtArgs>
+      fields: Prisma.MiniappEvaluationEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MiniappEvaluationEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MiniappEvaluationEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.MiniappEvaluationEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MiniappEvaluationEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>
+        }
+        findMany: {
+          args: Prisma.MiniappEvaluationEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>[]
+        }
+        create: {
+          args: Prisma.MiniappEvaluationEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>
+        }
+        createMany: {
+          args: Prisma.MiniappEvaluationEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MiniappEvaluationEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.MiniappEvaluationEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>
+        }
+        update: {
+          args: Prisma.MiniappEvaluationEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.MiniappEvaluationEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MiniappEvaluationEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MiniappEvaluationEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.MiniappEvaluationEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappEvaluationEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.MiniappEvaluationEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMiniappEvaluationEntry>
+        }
+        groupBy: {
+          args: Prisma.MiniappEvaluationEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappEvaluationEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MiniappEvaluationEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappEvaluationEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    MiniappReminderSettings: {
+      payload: Prisma.$MiniappReminderSettingsPayload<ExtArgs>
+      fields: Prisma.MiniappReminderSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MiniappReminderSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MiniappReminderSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.MiniappReminderSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MiniappReminderSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.MiniappReminderSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.MiniappReminderSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.MiniappReminderSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MiniappReminderSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.MiniappReminderSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>
+        }
+        update: {
+          args: Prisma.MiniappReminderSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.MiniappReminderSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MiniappReminderSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MiniappReminderSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.MiniappReminderSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.MiniappReminderSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMiniappReminderSettings>
+        }
+        groupBy: {
+          args: Prisma.MiniappReminderSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappReminderSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MiniappReminderSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappReminderSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    MiniappSubscription: {
+      payload: Prisma.$MiniappSubscriptionPayload<ExtArgs>
+      fields: Prisma.MiniappSubscriptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MiniappSubscriptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MiniappSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>
+        }
+        findFirst: {
+          args: Prisma.MiniappSubscriptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MiniappSubscriptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>
+        }
+        findMany: {
+          args: Prisma.MiniappSubscriptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>[]
+        }
+        create: {
+          args: Prisma.MiniappSubscriptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>
+        }
+        createMany: {
+          args: Prisma.MiniappSubscriptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MiniappSubscriptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>[]
+        }
+        delete: {
+          args: Prisma.MiniappSubscriptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>
+        }
+        update: {
+          args: Prisma.MiniappSubscriptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.MiniappSubscriptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MiniappSubscriptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MiniappSubscriptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.MiniappSubscriptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappSubscriptionPayload>
+        }
+        aggregate: {
+          args: Prisma.MiniappSubscriptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMiniappSubscription>
+        }
+        groupBy: {
+          args: Prisma.MiniappSubscriptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappSubscriptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MiniappSubscriptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappSubscriptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MiniappReminderDelivery: {
+      payload: Prisma.$MiniappReminderDeliveryPayload<ExtArgs>
+      fields: Prisma.MiniappReminderDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MiniappReminderDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MiniappReminderDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.MiniappReminderDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MiniappReminderDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.MiniappReminderDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.MiniappReminderDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.MiniappReminderDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MiniappReminderDeliveryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>[]
+        }
+        delete: {
+          args: Prisma.MiniappReminderDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>
+        }
+        update: {
+          args: Prisma.MiniappReminderDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.MiniappReminderDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MiniappReminderDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MiniappReminderDeliveryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>[]
+        }
+        upsert: {
+          args: Prisma.MiniappReminderDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiniappReminderDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.MiniappReminderDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMiniappReminderDelivery>
+        }
+        groupBy: {
+          args: Prisma.MiniappReminderDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappReminderDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MiniappReminderDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiniappReminderDeliveryCountAggregateOutputType> | number
         }
       }
     }
@@ -1829,6 +2129,54 @@ export const MiniappSessionScalarFieldEnum = {
 export type MiniappSessionScalarFieldEnum = (typeof MiniappSessionScalarFieldEnum)[keyof typeof MiniappSessionScalarFieldEnum]
 
 
+export const MiniappEvaluationEntryScalarFieldEnum = {
+  code: 'code',
+  taskId: 'taskId',
+  teachingClassId: 'teachingClassId',
+  createdAt: 'createdAt'
+} as const
+
+export type MiniappEvaluationEntryScalarFieldEnum = (typeof MiniappEvaluationEntryScalarFieldEnum)[keyof typeof MiniappEvaluationEntryScalarFieldEnum]
+
+
+export const MiniappReminderSettingsScalarFieldEnum = {
+  id: 'id',
+  enabled: 'enabled',
+  leadHours: 'leadHours',
+  templateId: 'templateId',
+  fields: 'fields',
+  envVersion: 'envVersion',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MiniappReminderSettingsScalarFieldEnum = (typeof MiniappReminderSettingsScalarFieldEnum)[keyof typeof MiniappReminderSettingsScalarFieldEnum]
+
+
+export const MiniappSubscriptionScalarFieldEnum = {
+  bindingId: 'bindingId',
+  templateId: 'templateId',
+  available: 'available',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MiniappSubscriptionScalarFieldEnum = (typeof MiniappSubscriptionScalarFieldEnum)[keyof typeof MiniappSubscriptionScalarFieldEnum]
+
+
+export const MiniappReminderDeliveryScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  templateId: 'templateId',
+  endsAt: 'endsAt',
+  bindingId: 'bindingId',
+  status: 'status',
+  errorCode: 'errorCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MiniappReminderDeliveryScalarFieldEnum = (typeof MiniappReminderDeliveryScalarFieldEnum)[keyof typeof MiniappReminderDeliveryScalarFieldEnum]
+
+
 export const OrganizationScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -2035,6 +2383,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
@@ -2051,14 +2406,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -2066,6 +2413,14 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -2138,34 +2493,6 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'OrgType'
- */
-export type EnumOrgTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgType'>
-    
-
-
-/**
- * Reference to a field of type 'OrgType[]'
- */
-export type ListEnumOrgTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgType[]'>
-    
-
-
-/**
- * Reference to a field of type 'QuestionType'
- */
-export type EnumQuestionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuestionType'>
-    
-
-
-/**
- * Reference to a field of type 'QuestionType[]'
- */
-export type ListEnumQuestionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuestionType[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -2176,6 +2503,48 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'OrgType'
+ */
+export type EnumOrgTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgType'>
+    
+
+
+/**
+ * Reference to a field of type 'OrgType[]'
+ */
+export type ListEnumOrgTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgType[]'>
+
+
+
+/**
+ * Reference to a field of type 'QuestionType'
+ */
+export type EnumQuestionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuestionType'>
+
+
+
+/**
+ * Reference to a field of type 'QuestionType[]'
+ */
+export type ListEnumQuestionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuestionType[]'>
     
 
 
@@ -2232,20 +2601,6 @@ export type EnumImprovementStatusFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'ImprovementStatus[]'
  */
 export type ListEnumImprovementStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ImprovementStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2375,6 +2730,10 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   miniappWechatBinding?: Prisma.MiniappWechatBindingOmit
   miniappSession?: Prisma.MiniappSessionOmit
+  miniappEvaluationEntry?: Prisma.MiniappEvaluationEntryOmit
+  miniappReminderSettings?: Prisma.MiniappReminderSettingsOmit
+  miniappSubscription?: Prisma.MiniappSubscriptionOmit
+  miniappReminderDelivery?: Prisma.MiniappReminderDeliveryOmit
   organization?: Prisma.OrganizationOmit
   studentProfile?: Prisma.StudentProfileOmit
   teacherProfile?: Prisma.TeacherProfileOmit

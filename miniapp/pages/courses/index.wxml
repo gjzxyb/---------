@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="title">我的课程</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view wx:if="{{loading}}" class="muted">正在加载…</view>
+  <view class="label">已选教学班</view>
+  <view wx:for="{{enrolled}}" wx:key="id" class="panel">
+    <view class="course">{{item.course.name}}</view>
+    <view class="muted">{{item.course.code}} · {{item.teacher.name}}</view>
+    <view class="muted">{{item.name}} · {{item.term}}</view>
+    <button wx:if="{{item.canUnenroll}}" class="button secondary" disabled="{{!!busyId}}" loading="{{busyId === item.id}}" data-id="{{item.id}}" bindtap="unenroll">退课</button>
+    <view wx:else class="muted">已有本人评教派发，无法退课</view>
+  </view>
+  <view wx:if="{{!loading && !enrolled.length}}" class="empty">尚未选择教学班</view>
+  <view class="label">搜索可选教学班</view>
+  <input class="input" placeholder="课程、代码、教师、教学班或学期" value="{{q}}" bindinput="onQuery" bindconfirm="load" confirm-type="search" />
+  <picker range="{{terms}}" value="{{termIndex}}" bindchange="onTerm"><view class="input">{{terms[termIndex]}} ▾</view></picker>
+  <button class="button" bindtap="load" loading="{{loading}}">搜索</button>
+  <view class="muted">选课成功后，需由管理员派发评教任务。</view>
+  <view wx:for="{{available}}" wx:key="id" class="panel">
+    <view class="course">{{item.course.name}}</view>
+    <view class="muted">{{item.course.code}} · {{item.teacher.name}}</view>
+    <view class="muted">{{item.name}} · {{item.term}}</view>
+    <button class="button" disabled="{{!!busyId}}" loading="{{busyId === item.id}}" data-id="{{item.id}}" bindtap="enroll">选择教学班</button>
+  </view>
+  <view wx:if="{{!loading && !available.length}}" class="empty">没有符合条件的可选教学班</view>
+</view>

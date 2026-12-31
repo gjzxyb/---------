@@ -108,6 +108,50 @@ model MiniappSession {
   @@index([bindingId, expiresAt])
 }
 
+// Miniapp-only extensions use scalar references so existing tables stay intact.
+model MiniappEvaluationEntry {
+  code            String   @id
+  taskId          String
+  teachingClassId String
+  createdAt       DateTime @default(now())
+
+  @@unique([taskId, teachingClassId])
+}
+
+model MiniappReminderSettings {
+  id         String   @id @default("global")
+  enabled    Boolean  @default(false)
+  leadHours  Int      @default(24)
+  templateId String   @default("")
+  fields     Json
+  envVersion String   @default("release")
+  updatedAt  DateTime @updatedAt
+}
+
+model MiniappSubscription {
+  bindingId  String
+  templateId String
+  available  Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+
+  @@id([bindingId, templateId])
+}
+
+model MiniappReminderDelivery {
+  id           String   @id @default(cuid())
+  assignmentId String
+  templateId   String
+  endsAt       DateTime
+  bindingId    String
+  status       String   @default("CLAIMED")
+  errorCode    Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([assignmentId, templateId, endsAt])
+  @@index([status, createdAt])
+}
+
 model Organization {
   id        String         @id @default(cuid())
   name      String

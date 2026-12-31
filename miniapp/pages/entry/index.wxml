@@ -1,0 +1,1 @@
+<view class="page"><view class="panel"><view wx:if="{{loading}}">正在查找你的评教任务…</view><view wx:if="{{error}}" class="error">{{error}}</view><button wx:if="{{error}}" class="button" bindtap="open">重试</button><button class="button secondary" bindtap="home">返回首页</button></view></view>

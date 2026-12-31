@@ -20,6 +20,8 @@
   </view>
   <view wx:else class="panel empty">当前没有待完成的评教任务</view>
   <view class="history-link" bindtap="openEvaluations">查看全部评教记录 ›</view>
+  <button class="button secondary" bindtap="scanEvaluation">扫码进入评教</button>
+  <button class="button secondary" bindtap="openCourses">搜索课程与选退课</button>
   <view class="section-title">我的课程</view>
   <view wx:for="{{courses}}" wx:key="id" class="panel course-row">
     <view><view class="course">{{item.course.name}}</view><view class="muted">{{item.teacher}} · {{item.term}}</view></view>

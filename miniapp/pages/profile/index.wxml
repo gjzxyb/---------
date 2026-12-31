@@ -1,7 +1,23 @@
 <view class="page">
-  <view class="panel profile-head"><view class="avatar">{{user.name ? user.name.slice(0, 1) : '同'}}</view><view><view class="profile-name">{{user.name}}</view><view class="muted">{{user.studentNo || user.email}}</view></view></view>
+  <view class="panel profile-head"><view class="avatar">{{nameInitial}}</view><view><view class="profile-name">{{user.name}}</view><view class="muted">{{user.studentNo || user.email}}</view></view></view>
   <view class="panel info"><view class="info-row"><text class="muted">学号</text><text>{{user.studentNo || '—'}}</text></view><view class="info-row"><text class="muted">班级</text><text>{{user.class.name || '—'}}</text></view><view class="info-row"><text class="muted">专业</text><text>{{user.major || '—'}}</text></view></view>
   <view class="muted privacy">评教结果按学校现有规则展示，教师端的身份可见范围不因小程序改变。</view>
+  <button class="button secondary" bindtap="openCourses">我的课程与选退课</button>
+  <view class="panel">
+    <view class="section-title">修改个人资料</view>
+    <label class="label">姓名</label><input class="input" maxlength="50" value="{{editName}}" bindinput="onName" placeholder="请输入姓名（2—50个字符）" />
+    <label class="label">行政班级</label><picker range="{{classLabels}}" value="{{classIndex < 0 ? 0 : classIndex}}" bindchange="onClass"><view class="input">{{classIndex >= 0 ? classLabels[classIndex] : '请选择现有行政班级'}} ▾</view></picker>
+    <button class="button" disabled="{{profileSaving || !classes.length}}" loading="{{profileSaving}}" bindtap="saveProfile">保存资料</button>
+    <view wx:if="{{profileMessage}}" class="message">{{profileMessage}}</view>
+  </view>
+  <view class="panel">
+    <view class="section-title">评教截止提醒</view>
+    <view wx:if="{{subscription.enabled}}">截止前 {{subscription.leadHours}} 小时内提醒尚未完成的评教。一次订阅最多安排一条提醒。</view>
+    <view wx:else class="muted">管理员尚未启用微信提醒。</view>
+    <view wx:if="{{subscription.available}}" class="muted">已登记一次待发送提醒</view>
+    <button wx:if="{{subscription.enabled}}" class="button" disabled="{{subscribing}}" loading="{{subscribing}}" bindtap="subscribe">订阅下一条截止提醒</button>
+    <view wx:if="{{subscriptionMessage}}" class="message">{{subscriptionMessage}}</view>
+  </view>
   <view class="panel"><view class="section-title">修改密码</view><input class="input" password placeholder="当前密码" value="{{currentPassword}}" bindinput="onCurrent" /><input class="input" password placeholder="新密码（至少10位，含大小写、数字、特殊字符）" value="{{newPassword}}" bindinput="onNew" /><input class="input" password placeholder="确认新密码" value="{{confirmPassword}}" bindinput="onConfirm" /><button class="button" loading="{{saving}}" bindtap="changePassword">保存新密码</button><view wx:if="{{message}}" class="message">{{message}}</view></view>
   <button class="button secondary" bindtap="unbindWechat">解除微信绑定</button>
   <button class="button logout" bindtap="logout">退出登录</button>

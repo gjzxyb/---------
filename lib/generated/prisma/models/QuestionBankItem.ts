@@ -431,14 +431,6 @@ export type EnumQuestionTypeFieldUpdateOperationsInput = {
   set?: $Enums.QuestionType
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type QuestionBankItemCreateNestedOneWithoutTemplateQuestionsInput = {
   create?: Prisma.XOR<Prisma.QuestionBankItemCreateWithoutTemplateQuestionsInput, Prisma.QuestionBankItemUncheckedCreateWithoutTemplateQuestionsInput>
   connectOrCreate?: Prisma.QuestionBankItemCreateOrConnectWithoutTemplateQuestionsInput

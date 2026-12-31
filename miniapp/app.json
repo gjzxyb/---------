@@ -4,7 +4,9 @@
     "pages/home/index",
     "pages/evaluations/index",
     "pages/evaluation/detail",
-    "pages/profile/index"
+    "pages/profile/index",
+    "pages/courses/index",
+    "pages/entry/index"
   ],
   "window": {
     "navigationBarTitleText": "智慧评教",

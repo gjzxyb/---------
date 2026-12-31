@@ -57,6 +57,26 @@ export type MiniappWechatBinding = Prisma.MiniappWechatBindingModel
  */
 export type MiniappSession = Prisma.MiniappSessionModel
 /**
+ * Model MiniappEvaluationEntry
+ *
+ */
+export type MiniappEvaluationEntry = Prisma.MiniappEvaluationEntryModel
+/**
+ * Model MiniappReminderSettings
+ *
+ */
+export type MiniappReminderSettings = Prisma.MiniappReminderSettingsModel
+/**
+ * Model MiniappSubscription
+ *
+ */
+export type MiniappSubscription = Prisma.MiniappSubscriptionModel
+/**
+ * Model MiniappReminderDelivery
+ *
+ */
+export type MiniappReminderDelivery = Prisma.MiniappReminderDeliveryModel
+/**
  * Model Organization
  * 
  */

@@ -54,6 +54,10 @@ export const ModelName = {
   User: 'User',
   MiniappWechatBinding: 'MiniappWechatBinding',
   MiniappSession: 'MiniappSession',
+  MiniappEvaluationEntry: 'MiniappEvaluationEntry',
+  MiniappReminderSettings: 'MiniappReminderSettings',
+  MiniappSubscription: 'MiniappSubscription',
+  MiniappReminderDelivery: 'MiniappReminderDelivery',
   Organization: 'Organization',
   StudentProfile: 'StudentProfile',
   TeacherProfile: 'TeacherProfile',
@@ -122,6 +126,54 @@ export const MiniappSessionScalarFieldEnum = {
 } as const
 
 export type MiniappSessionScalarFieldEnum = (typeof MiniappSessionScalarFieldEnum)[keyof typeof MiniappSessionScalarFieldEnum]
+
+
+export const MiniappEvaluationEntryScalarFieldEnum = {
+  code: 'code',
+  taskId: 'taskId',
+  teachingClassId: 'teachingClassId',
+  createdAt: 'createdAt'
+} as const
+
+export type MiniappEvaluationEntryScalarFieldEnum = (typeof MiniappEvaluationEntryScalarFieldEnum)[keyof typeof MiniappEvaluationEntryScalarFieldEnum]
+
+
+export const MiniappReminderSettingsScalarFieldEnum = {
+  id: 'id',
+  enabled: 'enabled',
+  leadHours: 'leadHours',
+  templateId: 'templateId',
+  fields: 'fields',
+  envVersion: 'envVersion',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MiniappReminderSettingsScalarFieldEnum = (typeof MiniappReminderSettingsScalarFieldEnum)[keyof typeof MiniappReminderSettingsScalarFieldEnum]
+
+
+export const MiniappSubscriptionScalarFieldEnum = {
+  bindingId: 'bindingId',
+  templateId: 'templateId',
+  available: 'available',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MiniappSubscriptionScalarFieldEnum = (typeof MiniappSubscriptionScalarFieldEnum)[keyof typeof MiniappSubscriptionScalarFieldEnum]
+
+
+export const MiniappReminderDeliveryScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  templateId: 'templateId',
+  endsAt: 'endsAt',
+  bindingId: 'bindingId',
+  status: 'status',
+  errorCode: 'errorCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MiniappReminderDeliveryScalarFieldEnum = (typeof MiniappReminderDeliveryScalarFieldEnum)[keyof typeof MiniappReminderDeliveryScalarFieldEnum]
 
 
 export const OrganizationScalarFieldEnum = {
@@ -330,6 +382,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
@@ -346,14 +405,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -361,4 +412,12 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

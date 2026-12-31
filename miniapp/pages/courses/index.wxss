@@ -1,0 +1,3 @@
+.course { font-size: 32rpx; font-weight: 600; margin-bottom: 12rpx; }
+.panel { margin-top: 24rpx; }
+.muted { margin-top: 10rpx; line-height: 1.6; }

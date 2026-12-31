@@ -396,14 +396,6 @@ export type EvaluationTemplateScalarRelationFilter = {
   isNot?: Prisma.EvaluationTemplateWhereInput
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EvaluationTemplateCreateNestedOneWithoutQuestionsInput = {
   create?: Prisma.XOR<Prisma.EvaluationTemplateCreateWithoutQuestionsInput, Prisma.EvaluationTemplateUncheckedCreateWithoutQuestionsInput>
   connectOrCreate?: Prisma.EvaluationTemplateCreateOrConnectWithoutQuestionsInput
